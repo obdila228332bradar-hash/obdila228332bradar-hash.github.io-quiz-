@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HomeMatch — Interactive Lead Quiz Demo</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+  body { background: radial-gradient(circle at top, #064e3b, #070b14); color: #f8fafc; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; }
+  .card { max-width: 640px; width: 100%; background: #0f172a; border: 1px solid #065f46; border-radius: 22px; box-shadow: 0 25px 60px rgba(0,0,0,0.65); overflow: hidden; }
+  .top { padding: 22px 28px; background: #020617; border-bottom: 1px solid #1e293b; }
+  .tag { font-size: 11px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; color: #34d399; }
+  .p-wrap { margin-top: 14px; }
+  .p-info { display: flex; justify-content: space-between; font-size: 12px; color: #94a3b8; margin-bottom: 6px; font-weight: 600; }
+  .p-bar { height: 8px; background: #1e293b; border-radius: 99px; overflow: hidden; }
+  .p-fill { height: 100%; background: linear-gradient(90deg, #10b981, #34d399); width: 25%; transition: 0.35s ease; }
+  .body { padding: 30px 28px; }
+  h2 { font-size: 22px; margin-bottom: 8px; line-height: 1.3; }
+  .sub { font-size: 14px; color: #94a3b8; margin-bottom: 22px; }
+  .opts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 540px) { .opts { grid-template-columns: 1fr; } }
+  .opt { background: #020617; border: 2px solid #1e293b; border-radius: 14px; padding: 16px; text-align: left; color: #fff; cursor: pointer; transition: 0.2s; }
+  .opt:hover { border-color: #34d399; }
+  .opt.sel { background: rgba(16, 185, 129, 0.14); border-color: #10b981; }
+  .opt b { display: block; font-size: 15px; margin-bottom: 4px; }
+  .opt small { color: #94a3b8; font-size: 12px; }
+  .nav { display: flex; justify-content: space-between; align-items: center; margin-top: 26px; padding-top: 18px; border-top: 1px solid #1e293b; }
+  .btn-back { background: transparent; border: 1px solid #334155; color: #94a3b8; padding: 10px 18px; border-radius: 10px; font-weight: 600; cursor: pointer; }
+  .btn-next { background: #10b981; color: #022c22; border: none; padding: 12px 24px; border-radius: 10px; font-weight: 800; font-size: 14px; cursor: pointer; }
+  .btn-next:hover { background: #34d399; }
+  .step { display: none; }
+  .step.active { display: block; }
+  .res-box { background: #020617; border: 1px solid #10b981; border-radius: 16px; padding: 20px; margin-bottom: 18px; text-align: center; }
+  .res-big { font-size: 34px; font-weight: 900; color: #34d399; margin: 6px 0; }
+  input[type="text"], input[type="email"] { width: 100%; background: #020617; border: 1px solid #334155; color: #fff; padding: 12px 14px; border-radius: 10px; font-size: 14px; margin-bottom: 10px; outline: none; }
+  input:focus { border-color: #10b981; }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="top">
+    <span class="tag">High-Converting Lead Funnel Quiz</span>
+    <div class="p-wrap">
+      <div class="p-info"><span id="stepTxt">Step 1 of 4</span><span id="pctTxt">25% Complete</span></div>
+      <div class="p-bar"><div class="p-fill" id="pFill"></div></div>
+    </div>
+  </div>
+
+  <div class="body">
+    <div class="step active" data-step="1">
+      <h2>What type of property are you looking for?</h2>
+      <p class="sub">Select an option to tailor your matching listings and rate estimate.</p>
+      <div class="opts">
+        <button type="button" class="opt sel" data-k="type" data-v="Single-Family Home"><b>🏡 Single-Family Home</b><small>Detached house with yard</small></button>
+        <button type="button" class="opt" data-k="type" data-v="Modern Condo"><b>🏢 Modern Condo</b><small>City center, low maintenance</small></button>
+        <button type="button" class="opt" data-k="type" data-v="Townhouse"><b>🏘️ Townhouse</b><small>Multi-level suburban living</small></button>
+        <button type="button" class="opt" data-k="type" data-v="Investment Property"><b>📈 Investment / Rental</b><small>High-yield cashflow focus</small></button>
+      </div>
+    </div>
+
+    <div class="step" data-step="2">
+      <h2>What is your target budget range?</h2>
+      <p class="sub">We will calculate your estimated monthly payment automatically.</p>
+      <div class="opts">
+        <button type="button" class="opt sel" data-k="budget" data-v="250000"><b>$200k – $300k</b><small>Starter & cozy options</small></button>
+        <button type="button" class="opt" data-k="budget" data-v="450000"><b>$350k – $550k</b><small>Popular family homes</small></button>
+        <button type="button" class="opt" data-k="budget" data-v="750000"><b>$600k – $900k</b><small>Premium neighborhoods</small></button>
+        <button type="button" class="opt" data-k="budget" data-v="1200000"><b>$1M+ Luxury</b><small>Exclusive estates</small></button>
+      </div>
+    </div>
+
+    <div class="step" data-step="3">
+      <h2>When are you planning to move?</h2>
+      <p class="sub">Helps prioritize urgent off-market deals for your timeline.</p>
+      <div class="opts">
+        <button type="button" class="opt sel" data-k="time" data-v="Within 30 days"><b>⚡ Immediately (30 days)</b><small>Ready to tour & buy</small></button>
+        <button type="button" class="opt" data-k="time" data-v="1–3 Months"><b>📅 1 to 3 Months</b><small>Actively comparing options</small></button>
+        <button type="button" class="opt" data-k="time" data-v="3–6 Months"><b>🧭 3 to 6 Months</b><small>Planning ahead</small></button>
+        <button type="button" class="opt" data-k="time" data-v="Just browsing"><b>👀 Just Browsing</b><small>Checking market prices</small></button>
+      </div>
+    </div>
+
+    <div class="step" data-step="4">
+      <div class="res-box">
+        <div style="font-size:12px;color:#94a3b8;text-transform:uppercase;font-weight:700">We Found 14 Matching Properties!</div>
+        <div class="res-big" id="monthlyOut">$1,580 / mo</div>
+        <div style="font-size:13px;color:#cbd5e1" id="summaryOut">Single-Family Home • Move-in: Within 30 days</div>
+      </div>
+      <div id="leadForm">
+        <p style="font-size:13px;color:#94a3b8;margin-bottom:10px">Where should we send your personalized property list & PDF breakdown?</p>
+        <input type="text" id="leadName" placeholder="Your First Name">
+        <input type="email" id="leadEmail" placeholder="you@email.com">
+        <button type="button" class="btn-next" id="submitLead" style="width:100%">Unlock My 14 Matches →</button>
+      </div>
+      <div id="leadDone" style="display:none;text-align:center;padding:12px;color:#34d399;font-weight:700">
+        ✓ Matches Sent! (Ready for CRM / Webhook integration)
+      </div>
+    </div>
+
+    <div class="nav" id="navBar">
+      <button type="button" class="btn-back" id="prevBtn" style="visibility:hidden">← Back</button>
+      <button type="button" class="btn-next" id="nextBtn">Continue →</button>
+    </div>
+  </div>
+</div>
+<script src="quiz.js"></script>
+</body>
+</html>
